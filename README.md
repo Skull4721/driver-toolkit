@@ -41,6 +41,8 @@ The calculator rejects bad input (letters, negative numbers, zero MPG) and accep
 
 ### How to run it
 
+Simple version- copy and paste or enter the following link in any browser. https://drivertoolkit.streamlit.app/
+
 Requires Python 3.
 
 ```
