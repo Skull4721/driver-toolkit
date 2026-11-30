@@ -1,74 +1,76 @@
 # Driver Toolkit
 
-Tools for truck drivers, built by a truck driver. I drive a semi full time, so new tools get added as time allows. https://drivertoolkit.streamlit.app/
+Free tools for truck drivers, built by a truck driver. Works on any phone, nothing to install.
 
-## Tool #1: Load Profitability Calculator
+**Try it:** https://drivertoolkit.streamlit.app/
 
-A load's rate doesn't tell you what it really pays. This calculator takes the rate, loaded and deadhead miles, fuel, and other costs, and shows what the load actually nets you per mile and per hour.
+On your phone, open the link and choose **Add to Home Screen** to use it like an app.
 
-### What it calculates
+## Tools
 
-- Total miles (loaded + deadhead)
-- Fuel cost
-- Net profit after fuel, tolls, and other costs
-- Rate per loaded mile and per total mile
-- Net per mile and net per hour
+### ⚖️ Scale Ticket Check
 
-### Example
+Snap a photo of a CAT scale ticket. The app reads the steer, drive, trailer, and gross weights, checks each one against the limits, and tells you how to fix an overweight axle.
 
-```
-Load rate ($): 1800
-Loaded miles: 600
-Deadhead miles: 100
-Fuel price per gallon ($): 4
-Truck MPG: 7
-Tolls ($, 0 if none): 0
-Other costs ($, 0 if none): 0
-Estimated hours (0 to skip): 14
+- Reads weights from a phone photo using OCR (Tesseract)
+- Flags each axle as legal or over, and by how much
+- Suggests how many holes to slide the trailer tandems, or notches to slide the fifth wheel
+- Catches misreads: if one axle reads wrong, it works it out from the gross and the other two axles, and warns when the numbers don't add up
+- Limits are adjustable, since steer ratings, states, and permits vary
+- Weights can be typed in by hand if there's no photo
 
-========== LOAD REPORT ==========
-Total miles:           700
-Fuel cost:             $400.00
-Net profit:            $1,400.00
-Rate per loaded mile:  $3.00
-Rate per total mile:   $2.57
-Net per mile:          $2.00
-Net per hour:          $100.00
-=================================
-```
+Federal limits are 80,000 lbs gross and 34,000 lbs per tandem. Slide advice is an estimate; always reweigh.
 
-The calculator rejects bad input (letters, negative numbers, zero MPG) and accepts entries like `$1,800`.
+### 🚛 Load Calculator
 
-### How to run it
+Shows what a load really pays after deadhead and fuel.
 
-Simple version- copy and paste or enter the following link in any browser. https://drivertoolkit.streamlit.app/
+- Total miles, fuel cost, and net profit after tolls and other costs
+- Rate per loaded mile, rate per total mile, net per mile, and net per hour
+- Set your own minimum net per mile and get a clear green "worth it" or red "below your minimum"
+
+## How it's built
+
+- **Python** for all the logic
+- **Streamlit** for the phone-friendly web app, hosted on Streamlit Community Cloud
+- **Tesseract OCR** (through pytesseract and Pillow) to read scale ticket photos
+- **pytest** with 16 automated tests covering the math and the ticket reader
+
+The logic lives in plain Python files with no screen code, so it's easy to test and reuse:
+
+| File | What it does |
+| --- | --- |
+| `calculator.py` | Load math (also runs as a terminal program) |
+| `scale_ticket.py` | Reads weights from ticket text, checks limits, suggests fixes |
+| `app.py` | Load Calculator page |
+| `pages/1_Scale_Ticket.py` | Scale Ticket Check page |
+| `test_*.py` | Automated tests |
+
+## Run it yourself
 
 Requires Python 3.
 
 ```
-py calculator.py
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
 ```
 
-On Mac or Linux, use `python3 calculator.py`.
-
-### Tests
-
-The math is covered by automated tests using pytest.
+Run the tests:
 
 ```
 py -m pip install pytest
 py -m pytest
 ```
 
-## Built with
-
-- Python
-- pytest
+Reading photos on your own computer also needs Tesseract installed. Without it, you can still type weights in by hand.
 
 ## Roadmap
 
-- [x] Load profitability calculator (terminal version)
-- [ ] Web version with saved load history (Django)
-- [ ] Expense and IFTA tracker
-- [ ] HOS and trip planner
-- [ ] Truck parking finder
+- [x] Load profitability calculator
+- [x] Phone-friendly web app
+- [x] Scale ticket scanner with OCR
+- [ ] HOS planner: see when your break, 11-hour, 14-hour, and 70-hour limits hit
+- [ ] Trip planner: where your break and shutdown land on your route
+- [ ] Truck stops and free parking near those points
+- [ ] Saved history and driver accounts
+- [ ] Mobile app for iPhone and Android
