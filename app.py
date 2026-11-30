@@ -14,6 +14,8 @@ st.set_page_config(page_title="Load Calculator", page_icon="🚛", layout="cente
 
 st.title("🚛 Load Calculator")
 st.caption("See what a load really pays after deadhead and fuel.")
+st.page_link("pages/1_Scale_Ticket.py", label="Check a scale ticket",
+             icon="⚖️")
 
 # ---------- Inputs ----------
 # Everything goes in a form, so the math only runs when Calculate is tapped
