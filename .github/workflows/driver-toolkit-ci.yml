@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Same system packages Streamlit Community Cloud installs (the OCR engine
+      # for the scale ticket scanner), so tests run like the live app.
+      - name: Install system packages
+        run: |
+          if [ -f packages.txt ]; then
+            sudo apt-get update
+            xargs -a packages.txt sudo apt-get install -y
+          fi
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Run tests
+        run: python -m pytest -v
+
+      # Catches a broken import or typo in the app pages before Streamlit
+      # Cloud tries to load them.
+      - name: Check every Python file compiles
+        run: python -m compileall -q .
