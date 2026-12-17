@@ -1,6 +1,6 @@
 # Driver Toolkit
 
-Free tools for truck drivers, built by a truck driver. Works on any phone, nothing to install.
+A browser-based toolkit for truck drivers, with a load calculator and scale ticket scanner.
 
 **Try it:** https://drivertoolkit.streamlit.app/
 
@@ -8,9 +8,9 @@ On your phone, open the link and choose **Add to Home Screen** to use it like an
 
 ## Tools
 
-### ⚖️ Scale Ticket Check
+### Scale Ticket Check
 
-Snap a photo of a CAT scale ticket. The app reads the steer, drive, trailer, and gross weights, checks each one against the limits, and tells you how to fix an overweight axle.
+Snap a photo of a CAT scale ticket. The app reads the steer, drive, trailer, and gross weights, checks them against the configured limits, and estimates possible adjustments.
 
 - Reads weights from a phone photo using OCR (Tesseract)
 - Flags each axle as legal or over, and by how much
@@ -21,9 +21,9 @@ Snap a photo of a CAT scale ticket. The app reads the steer, drive, trailer, and
 
 Federal limits are 80,000 lbs gross and 34,000 lbs per tandem. Slide advice is an estimate; always reweigh.
 
-### 🚛 Load Calculator
+### Load Calculator
 
-Shows what a load really pays after deadhead and fuel.
+Calculates estimated load profitability after deadhead, fuel, and other entered costs.
 
 - Total miles, fuel cost, and net profit after tolls and other costs
 - Rate per loaded mile, rate per total mile, net per mile, and net per hour
